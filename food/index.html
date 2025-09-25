@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taste of China - 中餐共享平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D32F2F',      // 中国红作为主色调
+                        secondary: '#FFC107',    // 暖黄色作为辅助色
+                        neutral: '#F5F5F5',      // 浅灰色背景
+                        dark: '#333333'          // 深色文字
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral text-dark">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/95 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-cutlery text-primary text-2xl"></i>
+                <span class="text-xl font-bold text-primary">Taste of China</span>
+            </div>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="font-medium hover:text-primary transition-colors">Home</a>
+                <a href="#recipes" class="font-medium hover:text-primary transition-colors">Recipes</a>
+                <a href="#chefs" class="font-medium hover:text-primary transition-colors">Chinese Chefs</a>
+                <a href="#booking" class="font-medium hover:text-primary transition-colors">Book a Meal</a>
+                <a href="#about" class="font-medium hover:text-primary transition-colors">About</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-dark text-xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#home" class="font-medium py-2 hover:text-primary transition-colors">Home</a>
+                <a href="#recipes" class="font-medium py-2 hover:text-primary transition-colors">Recipes</a>
+                <a href="#chefs" class="font-medium py-2 hover:text-primary transition-colors">Chinese Chefs</a>
+                <a href="#booking" class="font-medium py-2 hover:text-primary transition-colors">Book a Meal</a>
+                <a href="#about" class="font-medium py-2 hover:text-primary transition-colors">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-primary/10 to-neutral">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-shadow mb-4">
+                        Discover Authentic <span class="text-primary">Chinese Cuisine</span>
+                    </h1>
+                    <p class="text-lg md:text-xl mb-8 text-gray-600 max-w-lg">
+                        Connect with Chinese students, learn authentic recipes, and enjoy homemade Chinese dishes prepared by them.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#booking" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg transition-all text-center">
+                            Book a Meal
+                        </a>
+                        <a href="#recipes" class="bg-white hover:bg-gray-100 text-primary border border-primary font-medium py-3 px-8 rounded-lg transition-all text-center">
+                            Explore Recipes
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/id/292/600/400" alt="Chinese cuisine showcase" class="rounded-xl shadow-xl w-full h-auto object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色功能 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">Why Choose Our Platform</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Connecting cultures through delicious food experiences</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-neutral rounded-xl p-6 shadow-sm card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-book text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Authentic Recipes</h3>
+                    <p class="text-gray-600">Access traditional Chinese recipes shared by students from different regions of China.</p>
+                </div>
+                
+                <div class="bg-neutral rounded-xl p-6 shadow-sm card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-users text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Student Chefs</h3>
+                    <p class="text-gray-600">Connect with Chinese students who can prepare homemade Chinese dishes for you.</p>
+                </div>
+                
+                <div class="bg-neutral rounded-xl p-6 shadow-sm card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-comments text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Cultural Exchange</h3>
+                    <p class="text-gray-600">Learn about Chinese culture, traditions, and food stories while enjoying delicious meals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 菜谱展示 -->
+    <section id="recipes" class="py-16 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">Popular Chinese Recipes</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Learn how to cook authentic Chinese dishes with step-by-step instructions</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 菜谱1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <img src="https://picsum.photos/id/1/500/300" alt="Kung Pao Chicken" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold">Kung Pao Chicken</h3>
+                            <span class="bg-secondary/20 text-secondary text-sm font-medium px-3 py-1 rounded-full">Sichuan</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">A classic Sichuan dish with chicken, peanuts, and vegetables in a spicy sauce.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="fa fa-clock-o mr-1"></i> 30 mins</span>
+                            <a href="#" class="text-primary font-medium hover:underline">View Recipe <i class="fa fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 菜谱2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <img src="https://picsum.photos/id/2/500/300" alt="Mapo Tofu" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold">Mapo Tofu</h3>
+                            <span class="bg-secondary/20 text-secondary text-sm font-medium px-3 py-1 rounded-full">Sichuan</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Silky tofu in a spicy, numbing sauce with ground pork and green onions.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="fa fa-clock-o mr-1"></i> 25 mins</span>
+                            <a href="#" class="text-primary font-medium hover:underline">View Recipe <i class="fa fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 菜谱3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <img src="https://picsum.photos/id/3/500/300" alt="Sweet and Sour Pork" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold">Sweet and Sour Pork</h3>
+                            <span class="bg-secondary/20 text-secondary text-sm font-medium px-3 py-1 rounded-full">Cantonese</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Crispy pork with a tangy sauce, bell peppers, pineapple, and onions.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="fa fa-clock-o mr-1"></i> 40 mins</span>
+                            <a href="#" class="text-primary font-medium hover:underline">View Recipe <i class="fa fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center bg-white hover:bg-gray-50 text-primary font-medium py-2 px-6 rounded-lg border border-primary transition-all">
+                    View All Recipes <i class="fa fa-long-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 留学生厨师展示 -->
+    <section id="chefs" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">Meet Our Chinese Student Chefs</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Talented Chinese students ready to cook authentic dishes for you</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 厨师1 -->
+                <div class="bg-neutral rounded-xl overflow-hidden shadow-sm card-hover text-center">
+                    <img src="https://picsum.photos/id/1001/300/300" alt="Li Wei" class="w-full h-64 object-cover object-center">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-1">Li Wei</h3>
+                        <p class="text-gray-500 mb-3">From Beijing</p>
+                        <div class="flex justify-center gap-2 mb-4">
+                            <span class="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded">Peking Duck</span>
+                            <span class="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded">Dumplings</span>
+                        </div>
+                        <a href="#booking" class="text-primary font-medium hover:underline">Book a Meal</a>
+                    </div>
+                </div>
+                
+                <!-- 厨师2 -->
+                <div class="bg-neutral rounded-xl overflow-hidden shadow-sm card-hover text-center">
+                    <img src="https://picsum.photos/id/1002/300/300" alt="Chen Jing" class="w-full h-64 object-cover object-center">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-1">Chen Jing</h3>
+                        <p class="text-gray-500 mb-3">From Sichuan</p>
+                        <div class="flex justify-center gap-2 mb-4">
+                            <span class="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded">Mapo Tofu</span>
+                            <span class="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded">Hot Pot</span>
+                        </div>
+                        <a href="#booking" class="text-primary font-medium hover:underline">Book a Meal</a>
+                    </div>
+                </div>
+                
+                <!-- 厨师3 -->
+                <div class="bg-neutral rounded-xl overflow-hidden shadow-sm card-hover text-center">
+                    <img src="https://picsum.photos/id/1003/300/300" alt="Wang Tao" class="w-full h-64 object-cover object-center">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-1">Wang Tao</h3>
+                        <p class="text-gray-500 mb-3">From Guangdong</p>
+                        <div class="flex justify-center gap-2 mb-4">
+                            <span class="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded">Dim Sum</span>
+                            <span class="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded">Cantonese Soup</span>
+                        </div>
+                        <a href="#booking" class="text-primary font-medium hover:underline">Book a Meal</a>
+                    </div>
+                </div>
+                
+                <!-- 厨师4 -->
+                <div class="bg-neutral rounded-xl overflow-hidden shadow-sm card-hover text-center">
+                    <img src="https://picsum.photos/id/1004/300/300" alt="Zhang Mei" class="w-full h-64 object-cover object-center">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-1">Zhang Mei</h3>
+                        <p class="text-gray-500 mb-3">From Shanghai</p>
+                        <div class="flex justify-center gap-2 mb-4">
+                            <span class="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded">Red Braised Pork</span>
+                            <span class="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded">Xiaolongbao</span>
+                        </div>
+                        <a href="#booking" class="text-primary font-medium hover:underline">Book a Meal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 预约表单 -->
+    <section id="booking" class="py-16 bg-gradient-to-br from-primary/5 to-primary/10">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/2 bg-primary p-8 text-white flex flex-col justify-center">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-4">Book a Homemade Chinese Meal</h2>
+                        <p class="mb-6">Experience authentic Chinese cuisine prepared by Chinese students. Enjoy delicious food while learning about Chinese culture.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle mt-1 mr-3 text-secondary"></i>
+                                <p>Choose from various regional Chinese dishes</p>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle mt-1 mr-3 text-secondary"></i>
+                                <p>Flexible time and location options</p>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle mt-1 mr-3 text-secondary"></i>
+                                <p>Learn about the stories behind the dishes</p>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fa fa-check-circle mt-1 mr-3 text-secondary"></i>
+                                <p>Support Chinese students while enjoying great food</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2 p-8">
+                        <form id="bookingForm" class="space-y-5">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="John Doe" required>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="john@example.com" required>
+                            </div>
+                            
+                            <div>
+                                <label for="chef" class="block text-sm font-medium text-gray-700 mb-1">Choose a Chef</label>
+                                <select id="chef" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" required>
+                                    <option value="">Select a chef</option>
+                                    <option value="liwei">Li Wei (Beijing)</option>
+                                    <option value="chenjing">Chen Jing (Sichuan)</option>
+                                    <option value="wangtao">Wang Tao (Guangdong)</option>
+                                    <option value="zhangmei">Zhang Mei (Shanghai)</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="dish" class="block text-sm font-medium text-gray-700 mb-1">Dish You Want to Try</label>
+                                <input type="text" id="dish" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="e.g., Kung Pao Chicken">
+                            </div>
+                            
+                            <div>
+                                <label for="date" class="block text-sm font-medium text-gray-700 mb-1">Preferred Date</label>
+                                <input type="date" id="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" required>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Special Requests</label>
+                                <textarea id="message" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="Any dietary restrictions or special requests?"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-lg transition-colors">
+                                Book Now
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/id/42/600/400" alt="About our platform" class="rounded-xl shadow-lg w-full h-auto">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-6">About Our Platform</h2>
+                    <p class="text-gray-600 mb-4">
+                        Our platform connects international students with Chinese students through the joy of food. We believe that sharing a meal is one of the best ways to understand a culture.
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        Chinese students can showcase their cooking skills, earn extra income, and share their culture. International students can discover authentic Chinese cuisine beyond restaurant menus.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        Together, we're building a community where cultural exchange happens over delicious homemade meals.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-600 hover:text-primary transition-colors text-xl">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 hover:text-primary transition-colors text-xl">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 hover:text-primary transition-colors text-xl">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 hover:text-primary transition-colors text-xl">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-cutlery text-secondary text-2xl"></i>
+                        <span class="text-xl font-bold">Taste of China</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Connecting cultures through authentic Chinese food experiences.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#recipes" class="text-gray-400 hover:text-white transition-colors">Recipes</a></li>
+                        <li><a href="#chefs" class="text-gray-400 hover:text-white transition-colors">Chefs</a></li>
+                        <li><a href="#booking" class="text-gray-400 hover:text-white transition-colors">Book a Meal</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">For Students</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Become a Chef</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Safety Guidelines</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope mt-1 mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">info@tasteofchina.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone mt-1 mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">University Campus, City, Country</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; 2023 Taste of China. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 成功提交弹窗 -->
+    <div id="successModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-check text-green-500 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Booking Request Sent!</h3>
+                <p class="text-gray-600 mb-6">Your request has been submitted successfully. The chef will contact you soon to confirm details.</p>
+                <button id="closeModal" class="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-6 rounded-lg transition-colors">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-md');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow-md');
+            }
+        });
+
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = menuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 表单提交处理
+        const bookingForm = document.getElementById('bookingForm');
+        const successModal = document.getElementById('successModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // 显示成功弹窗
+            successModal.classList.remove('hidden');
+            // 重置表单
+            bookingForm.reset();
+        });
+        
+        closeModal.addEventListener('click', function() {
+            successModal.classList.add('hidden');
+        });
+
+        // 点击弹窗外部关闭
+        successModal.addEventListener('click', function(e) {
+            if (e.target === successModal) {
+                successModal.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
